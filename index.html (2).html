@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PISEDON'S FAKES • 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --gold: #d4af37;
+        --platinum: #f0e6d2;
+        --deep: #050505;
+        --card: rgba(15,15,17,0.985);
+    }
+    * { box-sizing: border-box; margin:0; padding:0; }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        background: var(--deep);
+        color: #f5f5f7;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0 20px 200px;
+        position: relative;
+        overflow-x: hidden;
+    }
+    body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at 30% 20%, rgba(212,175,55,0.06) 0%, transparent 50%),
+                    radial-gradient(circle at 70% 80%, rgba(240,230,210,0.04) 0%, transparent 60%);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    /* VIP Banner - Blended with Gojo Image */
+    .vip-banner {
+        width: 100%;
+        max-width: 920px;
+        margin: 30px auto 70px;
+        height: 180px;
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), 
+                    url('https://pub-bcd5fa673e38471d9e3454ce545d3c15.r2.dev/Satoru_Gojo_arrives_on_the_battlefield_%2528Anime%2529.webp') center/cover no-repeat;
+        border: 2px solid var(--gold);
+        border-radius: 28px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 25px 60px rgba(212,175,55,0.35);
+        display: flex;
+        align-items: center;
+        padding: 0 40px;
+        animation: vipGlow 10s ease-in-out infinite;
+    }
+    .vip-banner::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent, rgba(212,175,55,0.15));
+        pointer-events: none;
+    }
+    .vip-text {
+        position: relative;
+        z-index: 2;
+    }
+    .vip-welcome {
+        font-size: 32px;
+        font-weight: 900;
+        color: var(--gold);
+        text-shadow: 0 0 20px rgba(212,175,55,0.8);
+        margin-bottom: 4px;
+    }
+    .vip-subtitle {
+        font-size: 15px;
+        color: #ddd;
+        font-weight: 500;
+    }
+
+    @keyframes vipGlow {
+        0%, 100% { box-shadow: 0 25px 60px rgba(212,175,55,0.35); }
+        50% { box-shadow: 0 30px 80px rgba(212,175,55,0.55); }
+    }
+
+    /* Original styles (unchanged) */
+    .hero { text-align: center; max-width: 920px; margin: 40px auto 60px; opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.23,1,0.32,1); }
+    .hero.visible { opacity: 1; transform: translateY(0); }
+    h2 {
+        font-size: clamp(52px, 8vw, 96px);
+        font-weight: 900;
+        letter-spacing: -5px;
+        line-height: 1;
+        background: linear-gradient(90deg, #fff, var(--gold), var(--platinum), var(--gold), #fff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-size: 400% 100%;
+        animation: titleLux 22s linear infinite;
+    }
+    @keyframes titleLux { 0% { background-position: 0% 50%; } 100% { background-position: 400% 50%; } }
+    .tagline { font-size: clamp(18px, 4vw, 24px); font-weight: 500; color: #aaa; margin-top: 20px; letter-spacing: -0.5px; }
+    .disclaimer {
+        text-align: center; font-size: 14px; font-weight: 600; color: #ff4d4d; max-width: 720px; margin: 0 auto 100px;
+        padding: 22px 48px; border: 1px solid rgba(255,77,77,0.18); border-radius: 24px; background: rgba(20,20,20,0.65);
+        line-height: 1.75; opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.23,1,0.32,1) 0.2s;
+    }
+    .disclaimer.visible { opacity: 1; transform: translateY(0); }
+    #randomize-container {
+        display: flex; gap: 24px; justify-content: center; margin-bottom: 110px; flex-wrap: wrap;
+        opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.23,1,0.32,1) 0.4s;
+    }
+    #randomize-container.visible { opacity: 1; transform: translateY(0); }
+    .glow-button {
+        padding: 19px 48px; font-size: 17px; font-weight: 700;
+        background: linear-gradient(135deg, var(--gold), var(--platinum), var(--gold));
+        background-size: 400% 400%; color: #111; border: none; border-radius: 9999px; cursor: pointer;
+        box-shadow: 0 12px 35px rgba(212,175,55,0.4); transition: all 0.5s cubic-bezier(0.23,1,0.32,1);
+        text-transform: uppercase; letter-spacing: 1.2px;
+    }
+    .glow-button:hover { transform: translateY(-8px) scale(1.04); box-shadow: 0 25px 60px rgba(212,175,55,0.6); }
+    #gens-counter-top {
+        position: fixed; top: 24px; right: 24px; background: rgba(12,12,14,0.96); border: 1px solid var(--gold);
+        color: var(--gold); padding: 13px 34px; font-size: 17px; font-weight: 700; border-radius: 9999px;
+        z-index: 99999; box-shadow: 0 10px 30px rgba(0,0,0,0.7); backdrop-filter: blur(40px);
+        display: flex; align-items: center; gap: 20px;
+    }
+    #small-submit-btn { font-size: 15px; padding: 10px 28px; background: var(--gold); color: #111; border-radius: 9999px; font-weight: 700; }
+    #order-items { width: 100%; max-width: 740px; }
+    .item {
+        width: 100%; margin-bottom: 96px; padding: 52px 52px; background: var(--card); border-radius: 36px;
+        border: 1px solid rgba(212,175,55,0.14); box-shadow: 0 40px 90px rgba(0,0,0,0.85), inset 0 3px 0 rgba(255,255,255,0.06);
+        transition: all 0.6s cubic-bezier(0.23,1,0.32,1); opacity: 0; transform: translateY(60px) scale(0.97); position: relative;
+        overflow: hidden;
+    }
+    .item.visible { opacity: 1; transform: translateY(0) scale(1); }
+    .item:hover { border-color: var(--gold); box-shadow: 0 60px 130px rgba(212,175,55,0.25); transform: translateY(-12px) scale(1.01); }
+    label {
+        display: block; margin: 32px 0 12px; font-size: 14.5px; font-weight: 700; color: var(--platinum);
+        letter-spacing: 1.2px; text-transform: uppercase;
+    }
+    select, input[type="text"], input[type="number"], textarea {
+        width: 100%; padding: 20px 26px; background: #0c0c0e; border: 1px solid #2a2a2a; color: #f5f5f7;
+        border-radius: 20px; font-size: 17px; font-weight: 600; letter-spacing: 0.4px; transition: all 0.45s ease;
+    }
+    select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23d4af37' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.025 2.345 4 3.204 4h9.592c.858 0 1.319 1.025 .753 1.658L8.753 11.14a.5.5 0 01-.706 0z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 20px center;
+    }
+    select option {
+        background: #111;
+        color: #f5f5f7;
+        padding: 14px 20px;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+        border-bottom: 1px solid rgba(212,175,55,0.1);
+    }
+    select:focus, input:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 6px rgba(212,175,55,0.22); }
+    textarea { min-height: 148px; resize: vertical; }
+    .char-count { text-align:right; font-size: 13px; color:#777; margin-top:8px; font-weight: 500; }
+    .prompt-disclaimer { color: #ff4d4d; font-size: 13.5px; font-weight: 600; text-align: center; margin-top: 18px; }
+    .seconds-options { display:flex; gap:16px; margin-top:16px; flex-wrap: wrap; }
+    .seconds-btn {
+        flex: 1 1 120px; padding: 19px; background: #111; border: 1px solid #2a2a2a; color: #ccc;
+        border-radius: 20px; font-weight: 700; cursor: pointer; text-align:center; transition: all 0.4s ease;
+    }
+    .seconds-btn:hover { border-color: var(--gold); color:#fff; }
+    .seconds-btn.selected {
+        background: linear-gradient(135deg, var(--gold), var(--platinum)); color: #111; border: none;
+        box-shadow: 0 0 30px rgba(212,175,55,0.6);
+    }
+    button[type="submit"], #add-more-btn {
+        width: 100%; max-width: 400px; margin: 90px auto 40px; padding: 24px; font-size: 19px;
+        font-weight: 800; border: none; border-radius: 9999px; cursor: pointer;
+        transition: all 0.5s cubic-bezier(0.23,1,0.32,1);
+    }
+    button[type="submit"] { background: linear-gradient(135deg, var(--gold), var(--platinum), var(--gold)); color: #111; box-shadow: 0 15px 40px rgba(212,175,55,0.45); }
+    #add-more-btn { background: linear-gradient(135deg, #a8d8f0, #6bc1d6); color: #111; max-width: 360px; }
+    button[type="submit"]:hover, #add-more-btn:hover { transform: scale(1.05) translateY(-6px); box-shadow: 0 28px 65px rgba(212,175,55,0.55); }
+    .preview-container {
+        margin-top: 36px; border-radius: 28px; overflow: hidden; border: 2px solid rgba(212,175,55,0.28);
+        box-shadow: 0 25px 65px rgba(0,0,0,0.8); position: relative;
+    }
+    .preview-media { width:100%; display:block; }
+    .preview-container.new-effect::after {
+        content: "NEW 2026"; position:absolute; top:22px; right:22px;
+        background: linear-gradient(135deg, var(--gold), var(--platinum)); color:#111;
+        font-size:15px; font-weight:900; padding:8px 26px; border-radius:9999px;
+        box-shadow:0 10px 30px rgba(212,175,55,0.7); z-index:10;
+    }
+    #random-modal { display: none; position: fixed; inset: 0; background: rgba(5,5,7,0.96); align-items: center; justify-content: center; z-index: 20000; backdrop-filter: blur(50px); }
+    .modal-content {
+        background: rgba(15,15,17,0.98); padding: 56px 52px; border-radius: 36px; max-width: 800px;
+        width: 92%; max-height: 92vh; overflow-y: auto; border: 1px solid rgba(212,175,55,0.3);
+        box-shadow: 0 50px 120px rgba(0,0,0,0.9); position: relative;
+    }
+    .modal-close, .modal-close-left {
+        position: absolute; font-size: 46px; color: #999; cursor: pointer; transition: all 0.4s ease; line-height: 1;
+    }
+    .modal-close { top: 28px; right: 36px; }
+    .modal-close-left { top: 28px; left: 36px; }
+    .modal-close:hover, .modal-close-left:hover { color: var(--gold); transform: rotate(90deg); }
+    .modal-fav-row { display: flex; align-items: center; gap: 28px; padding: 18px; border-radius: 24px; transition: background 0.35s; }
+    .modal-fav-row:hover { background: rgba(212,175,55,0.08); }
+    .modal-fav-preview { width: 220px; height: 148px; border-radius: 20px; overflow: hidden; background: #111; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.08); }
+    @media (max-width: 640px) {
+        body { padding: 100px 16px 160px; }
+        .item { padding: 36px 28px; margin-bottom: 72px; }
+        h2 { font-size: 62px; }
+        .seconds-options { flex-direction: column; }
+        .vip-banner { height: auto; padding: 20px; flex-direction: column; text-align: center; }
+    }
+</style>
+</head>
+<body>
+
+<!-- VIP Banner with Gojo background image -->
+<div class="vip-banner">
+    <div class="vip-text">
+        <h1>Welcome JCS</h1>
+        <p>VIP Client • Top Tier Access • Priority Processing</p>
+    </div>
+</div>
+
+<div class="hero">
+    <h2>PISEDON'S FAKES</h2>
+    <div class="tagline">Private AI Atelier • 2026</div>
+</div>
+<p class="disclaimer">DISCLAIMER — RESULTS DO NOT ALWAYS COME OUT AS PLANNED. PICTURE QUALITY DETERMINES THE QUALITY OF THE RESULT. GIF PREVIEWS ARE REDUCED IN QUALITY TO FIT FORM. OUTPUTS ARE HIGHER QUALITY THAN SHOWN. NO FREE RE-GENS</p>
+
+<div id="randomize-container">
+<button id="randomize-btn" class="glow-button">Randomize My Order</button>
+<button id="try-again-btn" class="glow-button" style="display: none;">Try Again</button>
+</div>
+<div id="gens-counter-top">
+Total Gens: <span id="total-gens-top">0</span>
+<button id="small-submit-btn">Submit Order</button>
+</div>
+<form action="https://formspree.io/f/xyzvkekl" method="POST">
+<div id="order-items"></div>
+<button type="button" id="add-more-btn">Add 100 Additional Fields</button>
+<button type="submit">SUBMIT ORDER</button>
+</form>
+<div id="random-modal">
+<div class="modal-content">
+<span class="modal-close-left">×</span>
+<span class="modal-close">×</span>
+<p class="disclaimer" style="color:var(--gold);border-color:rgba(212,175,55,0.3);">PICK UP TO 30 OF YOUR FAVORITE EFFECTS TO RANDOMIZE</p>
+<div id="favorites-selects"></div>
+<label for="total-gens-target">Target Total Gens (approx.):</label>
+<input type="number" id="total-gens-target" min="1" placeholder="e.g. 75">
+<button id="submit-favorites" class="glow-button" style="margin:52px auto 0;width:280px;">Generate Random Order</button>
+</div>
+</div>
+
+<script>
+localStorage.removeItem('orderFormData');
+localStorage.removeItem('formHasBeenUsed');
+const PREVIEW_BASE_URL = "https://pub-bcd5fa673e38471d9e3454ce545d3c15.r2.dev/";
+const services = {
+"BLOWJOBS": ["BBC CHEEK BULDGE_","BBC FISHEYE BLOWJOB","CLOSE UP BWC BJ","BEST ORAL CREAMPIE","GLORY HOLE BJ","POV THREESOME LICK","POV DOUBLE BJ","BBC POV SLOW BJ","MASSIVE COCK LOVER","ASS UP BLOWJOB 2","CUCK BJ V2","BJ3WAY SKIING BBC BJ","POV NO HANDS BJ CUT","HARD BLOWJOB ALT","DOUBLE DUTY BJ","GLORYHOLE BBC STILLS","TWISTING BLOWJOB","BJBBC","GANGBANG TO BUKKAKE","INEXPERIENCED THROAT","SLOPPY BJ V1","ROADHEAD","CONDOM BLOWJOB BWC","BJBBC 2","XXL BBC BJ V4 (LEFT ANGLE)","POVLOOK UP BBC BLOWJOB","FACEFUCK BUKKAKE BWC","CLASSIC BBC BJ V2","BALLS LOVER","NBC BBC BJ","MOUTHFUL BBC FACEFUCK","SWALLOWED V1","HARD BLOWJOB ALT 2","BBC FASCINATION","BBC SLOPPY BJ V1","CLOSE DUO EYE CONTACT BJ","DOUBLE LICK CUM V1","SIZE QUEEN V1","GLORYHOLE STILLS M1.5","MOUTHFUL BBC FACEFUCK M1.5","BBC BLOWJOB ALL IN 4 STILL M1.5","SLOPPY DEEPTHROAT V3 M1.5","TONGUE OUT BBC EYE CONTACT M1.5","BLOWJOB ON KNEES M1.5","MOUTHFUL BBC HQ M1.5","POV THREESOME LICK M1.5","WHIP CREAM BLOWJOB M1.5","BBC FASCINATION M1.5","LICK IT ALL M1.5","XXL BBC BJ V4 ANGLE M1.5","2GIRL SLOPPY BJ CLOSEUP M1.5","POV EYECONTACT MORNING BJ M1.5","BALLS LOVER BBC M1.5","WHIP CREAM BLOWJOB M1.7","BBC BJ DOUBLE HANDJOB M1.7","2 GIRLS DEEPTHROAT BWC M1.7","BBC DOUBLE CUM DRIP M1.7","RECORD HER BLOWING BBC M1.7","SENSUAL HUGE BBC BLOWJOB M1.5","DICK WORSHIP BWC M1.5"],
+"CUMSHOTS": ["HUGE CUM BUKKAKE","BUKKAKE CLIPS V2","CUM MOUTHFUL CUT","DOUBLE BLOWJOB CUMSHOT","CUM ON TONGUE","MILKING TABLE","CUM ROPES","CUM HATER","BUKKAKE STILLS","BUKKAKE MANIA","HAIR BUKKAKE","MOUTHFUL TONGUE CUM","CUM ON ASS V2","CUM IN MOUTH 2","XMAS FACIAL","CHRISTMAS CUMSLUT","YOUR SPECIAL CUMSLUT","CUM OF NORTH 2","BBC SUCK AFTER NUT","CUM AFTERMATH","CUM COVERED SMILE","COVERED IN CUM","CUMWALK V2","CUMSHOT TO FACE V2","KNEELING HEADSHOT","POST FACIAL PANUP M1.5","DOUBLE LICK CUM M1.5","HUGE MOUTHFUL M1.5","BLOWJOB BUKKAKE M1.5","BBC FACIAL V2 M1.5","BIG FACIAL CUMSHOT M1.5","PREMIUM MOUTH FILL M1.5","CLOSE MOUTHFUL CUM M1.5","CUM COVERED SMILE M1.5","CONDOM DRIP SWALLOW M1.5","BBC BLOWBANG M1.7","UNWANTED FACIAL CUMSHOT M1.7","DOUBLE BLOWJOB CUMSHOT M1.7","BRACES SMILE CUMSHOT CLOSEUP M1.7"],
+"HANDJOBS": ["DOUBLE BBC HANDJOB","BBC MEASURE FOREARM","HANDJOB CUM IN YOUR FACE","POV HANDJOB FACIAL","BJ3WAY SKIING HJ","SIZE CUCKOLD VS BBC","DUO SMILE HANDJOB CUT","BIG DICK MASSAGE","FINISH HIM HJ","BWC FACE HANDJOB","COMPARE BBC SIZE TO FACE M1.5","FFM HJ M1.5","COMPARE BBC SIZE TO FACE M1.7","AHEGAO HARD HANDJOB M1.7"],
+"FOOTJOBS": ["SHOW FEET BLACK STOCKINGS","FOOTJOB V2","FOOT TEASE JOI","POV FOOTJOB","FOOT JOB","HANDS AND TOES","HANDS AND TOES V2 CUMSHOT","FOOTJOB & HANDJOB","FOOTJOB BBC M1.7","POV HANDJOB FOOTJOB M1.7"],
+"TITFUCK": ["FUCK TITS","TITFUCK CUMSHOT","TITTY FUCK CUT","LAYING SAGGY TIT FUCK CUT","BBC TITFUCK","DOUBLE TITFUCK V2"],
+"PENETRATION": ["FRONT VIEW DOGGY 2","FRONT VIEW PRONE BBC","ANAL CUT DOGGY","OILY DOGGYSTYLE","BBC SPITROAST","2 GIRL DBL BBC DOGGY","CLOSE UP MISSIONARY_","YOU FUCK HER MISSIONARY_","BBC DOUBLE PEN V2","ANAL SIDEWAYS","PENETRATION STILLS","BBC REVERSE COWGIRL","LOOK BACK","ANAL DOGGY W_ FRIEND","CLOSE MISSIONARY CUT","INTIMATE STROKING","BBC DOGGY ANAL ALT 3","DOGGY ANAL ALT V6","BBC STANDING FUCK","MISSIONARY ANAL V2 BBC","TEEN ANAL FIDELITY FUCK","CLOSE UP COWGIRL BWC","BROKEN SLUT ROUGH DOGGY","ROUGH DOGGY PLOWCAM","CLOSE UP COWGIRL V2","COWGIRL DOUBLE PENETRATION","FUCK XXX M1.5","BBC PRONE CUCK M1.5","DOGGY STYLE W M1.5","MISSIONARY ANAL ALT V4 BBC M1.5","BBCSIDE DOGGYSTYLE M1.5","POV DOGGYSTYLE V2 M1.5","BBC DOGGY V3 M1.5","FACE SPITROAST BBC M1.5","FRONT VIEW PRONE M1.5","POV DOGGYSTYLE ANAL M1.5","DOGGY FACE VIEW V1 M1.5","BBC MISSIONARY STILL M1.5","BBC HARD DOUBLE PENETRATION M1.5","POV COWGIRL V2 M1.7","DOGGY WITH STYLE M1.5","PRO DICK RIDE BBC V2 M1.5","PHAT ASS BOUNCE BBC M1.5","POVANAL DOGGYSTYLE LOOKBACK M1.5","BIG ASS COWGIRL FACEMATCH M1.5","BBC DOG POUND STANDING M1.5","BBC DOG POUND V2 M1.5"],
+"TWERK_X_DANCE": ["TWERK V7","TWERK V8","PHUOT HON TIKTOK DANCE","LEG RAISE TWERK V2","TWERK V9","ASS CLAP V2","BIGBANK TIKTOK","SHAKE THAT ASS","ASS SHAKE DANCE V2 M1.5"],
+"UNDRESS": ["UNDRESS V4","JIGGLE TITS WALK","TITTY DROP","TIT REVEAL PLAY","FLUID BOOB SHAKE","SHIRT OFF","TIT TO ASS REVEAL","ASS SIDE","THE POSE","GETTING NAKED V1","2 GIRL UNDRESS FRENCH KISS","NUDE BOUNCE","THONG TEASE 2","NUDE SNAP","SHOW BARE ASS","PETITE UNDRESS HD","UNDRESS HER TITS GRAB LICK M1.5","EMBARASSED NUDE FEMALE V2 M1.5","BBC GANGBANG GROPING V2 M1.5","SUDDENLY NUDE V2 M1.5","SHOW BARE ASS M1.7","CLIMB THE STAIRS M1.7","GOING FOR A WALK M1.7"],
+"OTHER": ["DROOL AHEGAO_","COCK SHOCK BWC","GET ON KNEES V2","CUCK QUEEN HJ TRIBUTE","TABLET CUMTRIBUTE","THIGH JOB V2","REVERSE FACE RIDE","BBC ON ASS","BBC COCKSHOCK V2","EYE CONTACT RIM JOB","2 GIRLS SHOWER","CUM ON HER IMAGE","SOAPY BATHTIME M1.5","CLOSE UP SHOWER DILDO M1.5","THE POSE V2 M1.5","LOSS PREVENTION M1.7","DATE NIGHT COMIC M1.7","DOG FUCK V2 IMPROVED M1.7","DOG FUCK V2 EXTENSION M1.7","RIGHT WHERE YOU LEFT HER M1.7","EXCITED BBC REVEAL M1.7","ANIMATED HORSE STYLE M1.7","FUTA FUCKS WOMAN V1 M1.7","MILKING MACHINE FUTA CUM M1.7","FUTA SELF HANDJOB CUMSHOT M1.7","SUCKNFUCK FOR CUCK V2 M1.5","TRANS COWGIRL SEX CUT M1.5","FUTA REVEAL HUGE M1.5","GANG PISS BBC M1.5","TRANS IN COWGIRL M1.5","FUTANARI CUMMING M1.5"],
+"PHOTO ENHANCEMENTS": ["photo enhancement"],
+"VIDEO UNDRESS": ["Undress Any Video!"],
+"8K UHD VIDEO GENERATOR": ["Custom 8K Prompt"]
+};
+// === MODEL CATEGORIES ===
+services["M1.0 EFFECTS"] = [];
+services["M1.5 EFFECTS"] = [];
+services["M1.7 EFFECTS"] = [];
+for (let cat in services) {
+  if (["M1.0 EFFECTS", "M1.5 EFFECTS", "M1.7 EFFECTS", "PHOTO ENHANCEMENTS", "VIDEO UNDRESS", "8K UHD VIDEO GENERATOR"].includes(cat)) continue;
+  services[cat].forEach(e => {
+    if (e.includes("M1.7")) {
+      services["M1.7 EFFECTS"].push(e);
+    } else if (e.includes("M1.5")) {
+      services["M1.5 EFFECTS"].push(e);
+    } else {
+      services["M1.0 EFFECTS"].push(e);
+    }
+  });
+}
+const newEffects = services["NEW EFFECTS"] || [];
+const categoryEmojis = {
+"BLOWJOBS": "👅","CUMSHOTS": "💦","HANDJOBS": "✋","FOOTJOBS": "🦶","TITFUCK": "🍒",
+"PENETRATION": "🍆","TWERK_X_DANCE": "🍑","UNDRESS": "👙","OTHER": "⭐️","NEW EFFECTS": "✨",
+"PHOTO ENHANCEMENTS": "","VIDEO UNDRESS": "","8K UHD VIDEO GENERATOR": "",
+"M1.0 EFFECTS": "🔹","M1.5 EFFECTS": "🔸","M1.7 EFFECTS": "🌟"
+};
+function getBaseFilename(name) {
+  return encodeURIComponent(name.trim().replace(/ \(M1\.[0-9]\)/, ''));
+}
+const effectToCat = {};
+for (let cat in services) { services[cat].forEach(e => effectToCat[e] = cat); }
+const allEffects = Object.keys(services)
+  .filter(cat => !["PHOTO ENHANCEMENTS", "VIDEO UNDRESS", "8K UHD VIDEO GENERATOR"].includes(cat))
+  .flatMap(cat => services[cat]).sort();
+function addItem(index) {
+  const container = document.getElementById("order-items");
+  const itemDiv = document.createElement("div");
+  itemDiv.className = "item";
+  const serviceLabel = document.createElement("label"); serviceLabel.innerText = "Select Service:";
+  const serviceSelect = document.createElement("select"); serviceSelect.name = "service_" + index;
+  serviceSelect.innerHTML = "<option value=''>--Select Service--</option>";
+  for (let s in services) {
+    const opt = document.createElement("option");
+    opt.value = s;
+    opt.innerHTML = s + (categoryEmojis[s] ? ` <span class="emoji-suggestive">${categoryEmojis[s]}</span>` : "");
+    serviceSelect.add(opt);
+  }
+  const optionLabel = document.createElement("label"); optionLabel.innerText = "Select Option:";
+  const optionSelect = document.createElement("select"); optionSelect.name = "option_" + index;
+  optionSelect.innerHTML = "<option value=''>--Select Option--</option>"; optionSelect.disabled = true;
+  const promptLabel = document.createElement("label"); promptLabel.innerText = "Prompt:";
+  const promptTextarea = document.createElement("textarea"); promptTextarea.name = "prompt_" + index;
+  promptTextarea.maxLength = 300; promptTextarea.placeholder = "Describe your custom 8K UHD video scene...";
+  promptTextarea.style.display = "none";
+  const charCount = document.createElement("div"); charCount.className = "char-count";
+  charCount.textContent = "0/300"; charCount.style.display = "none";
+  const promptDisclaimer = document.createElement("div"); promptDisclaimer.className = "prompt-disclaimer";
+  promptDisclaimer.innerHTML = "⚠ NON NSFW ONLY! NO NSFW CONTENT CAPABILITY AS OF NOW ⚠";
+  promptDisclaimer.style.display = "none";
+  promptTextarea.addEventListener("input", () => { charCount.textContent = `${promptTextarea.value.length}/300`; });
+  const modelLabel = document.createElement("label"); modelLabel.innerText = "Model’s Name:";
+  const modelInput = document.createElement("input"); modelInput.type = "text"; modelInput.name = "model_" + index;
+  modelInput.placeholder = "e.g. Emma Watson"; modelInput.style.display = "none";
+  const qtyLabel = document.createElement("label"); qtyLabel.innerText = "Quantity:";
+  const qtyInput = document.createElement("input"); qtyInput.type = "number"; qtyInput.min = 1;
+  qtyInput.name = "quantity_" + index; qtyInput.style.display = "none";
+  const secLabel = document.createElement("label"); secLabel.innerText = "Duration:";
+  const secDiv = document.createElement("div"); secDiv.className = "seconds-options"; secDiv.style.display = "none";
+  const hiddenSeconds = document.createElement("input"); hiddenSeconds.type = "hidden"; hiddenSeconds.name = "seconds_" + index; hiddenSeconds.value = "";
+  [5,10,15].forEach(s => {
+    const btn = document.createElement("div"); btn.className = "seconds-btn"; btn.textContent = s + " Seconds";
+    btn.dataset.value = s;
+    btn.addEventListener("click", () => {
+      secDiv.querySelectorAll(".seconds-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected"); hiddenSeconds.value = s; calculateTotalGens();
+    });
+    secDiv.appendChild(btn);
+  });
+  itemDiv.append(serviceLabel, serviceSelect, optionLabel, optionSelect, promptLabel, promptTextarea, charCount, promptDisclaimer, modelLabel, modelInput, qtyLabel, qtyInput, secLabel, secDiv, hiddenSeconds);
+  container.appendChild(itemDiv);
+  serviceSelect.addEventListener("change", function() {
+    const cat = this.value;
+    const is8k = cat === "8K UHD VIDEO GENERATOR";
+    const noPreviewCats = ["PHOTO ENHANCEMENTS", "VIDEO UNDRESS", "8K UHD VIDEO GENERATOR"];
+    optionSelect.innerHTML = "<option value=''>--Select Option--</option>";
+    itemDiv.className = "item visible";
+    itemDiv.classList.remove("new-effect");
+    if (cat) {
+      if (is8k) {
+        optionSelect.style.display = "none"; optionLabel.style.display = "none";
+        promptTextarea.style.display = "block"; charCount.style.display = "block";
+        promptDisclaimer.style.display = "block"; modelInput.style.display = "block";
+        modelLabel.style.display = "block"; qtyInput.style.display = "block"; secDiv.style.display = "flex";
+      } else {
+        optionSelect.style.display = "block"; optionLabel.style.display = "block";
+        promptTextarea.style.display = "none"; charCount.style.display = "none";
+        promptDisclaimer.style.display = "none"; modelInput.style.display = "block";
+        modelLabel.style.display = "block"; qtyInput.style.display = "block"; secDiv.style.display = "flex";
+        services[cat].forEach(optName => {
+          const opt = document.createElement("option");
+          opt.value = optName;
+          const modelTag = optName.includes("M1.7") ? " (M1.7)" : (optName.includes("M1.5") ? " (M1.5)" : " (M1.0)");
+          opt.textContent = optName.replace(/^- /, '') + modelTag;
+          if (newEffects.includes(optName)) opt.className = "new-effect-option";
+          optionSelect.add(opt);
+        });
+        optionSelect.disabled = false;
+      }
+      switch(cat) {
+        case "BLOWJOBS": itemDiv.classList.add("blowjobs"); break;
+        case "CUMSHOTS": itemDiv.classList.add("cumshots"); break;
+        case "HANDJOBS": itemDiv.classList.add("handjobs"); break;
+        case "FOOTJOBS": itemDiv.classList.add("footjobs"); break;
+        case "TITFUCK": itemDiv.classList.add("titfuck"); break;
+        case "PENETRATION": itemDiv.classList.add("penetration"); break;
+        case "TWERK_X_DANCE": itemDiv.classList.add("twerk"); break;
+        case "UNDRESS": itemDiv.classList.add("undress"); break;
+        case "OTHER": itemDiv.classList.add("other"); break;
+        case "M1.0 EFFECTS": itemDiv.classList.add("m10"); break;
+        case "M1.5 EFFECTS": itemDiv.classList.add("m15"); break;
+        case "M1.7 EFFECTS": itemDiv.classList.add("m17"); break;
+      }
+      if (noPreviewCats.includes(cat)) {
+        qtyInput.style.display = "block"; secDiv.style.display = "flex";
+        if (is8k) modelInput.style.display = "block";
+      }
+    } else {
+      optionSelect.disabled = true; optionSelect.style.display = "block"; optionLabel.style.display = "block";
+      promptTextarea.style.display = charCount.style.display = promptDisclaimer.style.display = "none";
+      modelInput.style.display = modelLabel.style.display = "none";
+      qtyInput.style.display = secDiv.style.display = "none";
+      const preview = itemDiv.querySelector('.preview-container');
+      if (preview) preview.remove();
+      itemDiv.classList.remove("new-effect"); hiddenSeconds.value = "";
+    }
+    calculateTotalGens();
+  });
+  optionSelect.addEventListener("change", function() {
+    const cat = serviceSelect.value;
+    if (this.value && !["PHOTO ENHANCEMENTS", "VIDEO UNDRESS", "8K UHD VIDEO GENERATOR"].includes(cat)) {
+      qtyInput.style.display = "block"; modelInput.style.display = "block"; secDiv.style.display = "flex";
+      let previewContainer = itemDiv.querySelector('.preview-container');
+      if (previewContainer) previewContainer.remove();
+      previewContainer = document.createElement('div');
+      previewContainer.className = 'preview-container';
+      itemDiv.appendChild(previewContainer);
+      previewContainer.innerHTML = '';
+      const base = getBaseFilename(this.value);
+      const gifUrl = PREVIEW_BASE_URL + base + '.GIF';
+      const img = document.createElement('img');
+      img.className = 'preview-media'; img.alt = this.value; img.src = gifUrl;
+      previewContainer.appendChild(img);
+      img.onerror = () => {
+        img.remove();
+        const video = document.createElement('video');
+        video.className = 'preview-media'; video.autoplay = true; video.loop = true;
+        video.muted = true; video.playsinline = true; video.controls = true;
+        previewContainer.appendChild(video);
+        video.src = PREVIEW_BASE_URL + base + '.MOV';
+        video.onerror = () => {
+          video.src = PREVIEW_BASE_URL + base + '.mov';
+          video.onerror = () => { video.src = PREVIEW_BASE_URL + base + '.mp4'; };
+        };
+      };
+      if (newEffects.includes(this.value.replace(/ \(M1\.[0-9]\)/, ''))) previewContainer.classList.add("new-effect");
+    } else {
+      const preview = itemDiv.querySelector('.preview-container');
+      if (preview) preview.remove();
+      qtyInput.style.display = "block"; secDiv.style.display = "flex";
+      if (cat === "8K UHD VIDEO GENERATOR") modelInput.style.display = "block";
+    }
+    calculateTotalGens();
+  });
+  qtyInput.addEventListener("input", calculateTotalGens);
+}
+for(let i = 1; i <= 200; i++) addItem(i);
+function calculateTotalGens() {
+  let total = 0;
+  document.querySelectorAll('#order-items .item').forEach(item => {
+    const qty = parseFloat(item.querySelector('input[name^="quantity_"]')?.value || 0);
+    const secs = parseFloat(item.querySelector('input[name^="seconds_"]')?.value || 0);
+    if (qty > 0 && secs > 0) total += qty * (secs / 5);
+  });
+  document.getElementById('total-gens-top').innerText = Math.floor(total);
+}
+document.getElementById('add-more-btn').addEventListener('click', (e) => {
+  e.preventDefault();
+  let currentIndex = document.querySelectorAll('#order-items .item').length + 1;
+  for (let i = 0; i < 100; i++) addItem(currentIndex + i);
+  setTimeout(triggerScrollAnimations, 50);
+});
+document.getElementById('small-submit-btn').addEventListener('click', () => document.querySelector('form').submit());
+const form = document.querySelector('form');
+let saveTimer;
+form.addEventListener('input', () => {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveForm, 1000);
+  localStorage.setItem('formHasBeenUsed', 'true');
+});
+function saveForm() {
+  let data = {};
+  document.querySelectorAll('.item').forEach((item, idx) => {
+    const i = idx + 1;
+    data[`service_${i}`] = item.querySelector('select[name^="service_"]').value;
+    data[`option_${i}`] = item.querySelector('select[name^="option_"]').value || '';
+    data[`prompt_${i}`] = item.querySelector('textarea[name^="prompt_"]').value || '';
+    data[`model_${i}`] = item.querySelector('input[name^="model_"]').value || '';
+    data[`quantity_${i}`] = item.querySelector('input[name^="quantity_"]').value || '';
+    data[`seconds_${i}`] = item.querySelector('input[name^="seconds_"]').value || '';
+  });
+  localStorage.setItem('orderFormData', JSON.stringify(data));
+}
+function loadForm() {
+  if (localStorage.getItem('formHasBeenUsed') !== 'true') return;
+  let saved = localStorage.getItem('orderFormData');
+  if (saved) {
+    let data = JSON.parse(saved);
+    document.querySelectorAll('.item').forEach((item, idx) => {
+      const i = idx + 1;
+      let serviceSelect = item.querySelector('select[name^="service_"]');
+      serviceSelect.value = data[`service_${i}`] || '';
+      serviceSelect.dispatchEvent(new Event('change'));
+      let optionSelect = item.querySelector('select[name^="option_"]');
+      optionSelect.value = data[`option_${i}`] || '';
+      optionSelect.dispatchEvent(new Event('change'));
+      item.querySelector('textarea[name^="prompt_"]').value = data[`prompt_${i}`] || '';
+      item.querySelector('input[name^="model_"]').value = data[`model_${i}`] || '';
+      item.querySelector('input[name^="quantity_"]').value = data[`quantity_${i}`] || '';
+      const secs = data[`seconds_${i}`];
+      if (secs) {
+        const btn = item.querySelector(`.seconds-btn[data-value="${secs}"]`);
+        if (btn) btn.click();
+      }
+    });
+    calculateTotalGens();
+  }
+}
+if (localStorage.getItem('formHasBeenUsed') === 'true') loadForm();
+function triggerScrollAnimations() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.item:not(.visible), .hero, .disclaimer, #randomize-container').forEach(el => observer.observe(el));
+}
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelector('.hero').classList.add('visible');
+    document.querySelector('.disclaimer').classList.add('visible');
+    document.getElementById('randomize-container').classList.add('visible');
+    triggerScrollAnimations();
+  }, 100);
+});
+const randomizeBtn = document.getElementById('randomize-btn');
+const tryAgainBtn = document.getElementById('try-again-btn');
+const randomModal = document.getElementById('random-modal');
+const modalClose = document.querySelectorAll('.modal-close, .modal-close-left');
+const favoritesContainer = document.getElementById('favorites-selects');
+const submitFavorites = document.getElementById('submit-favorites');
+const totalGensTarget = document.getElementById('total-gens-target');
+modalClose.forEach(btn => btn.addEventListener('click', () => randomModal.style.display = 'none'));
+for (let i = 1; i <= 30; i++) {
+  const row = document.createElement('div'); row.className = 'modal-fav-row';
+  const label = document.createElement('label'); label.innerHTML = `Favorite #${i}:`;
+  const select = document.createElement('select');
+  select.innerHTML = '<option value="">-- Select Effect --</option>' + allEffects.map(e => {
+    const catEmoji = categoryEmojis[effectToCat[e]] || '';
+    return `<option value="${e}">${e.replace(/^- /, '')} <span class="emoji-suggestive">${catEmoji}</span></option>`;
+  }).join('');
+  const previewDiv = document.createElement('div'); previewDiv.className = 'modal-fav-preview';
+  row.append(label, select, previewDiv);
+  favoritesContainer.appendChild(row);
+  select.addEventListener('change', () => {
+    const effect = select.value;
+    previewDiv.innerHTML = '';
+    if (!effect) return;
+    const base = getBaseFilename(effect);
+    const gifUrl = PREVIEW_BASE_URL + base + '.GIF';
+    const img = document.createElement('img'); img.src = gifUrl; img.style.width = '100%'; img.style.height = '100%'; img.style.objectFit = 'cover';
+    previewDiv.appendChild(img);
+    img.onerror = () => {
+      img.remove();
+      const video = document.createElement('video'); video.autoplay = true; video.loop = true; video.muted = true;
+      video.playsinline = true; video.style.width = '100%'; video.style.height = '100%'; video.style.objectFit = 'cover';
+      previewDiv.appendChild(video);
+      video.src = PREVIEW_BASE_URL + base + '.MOV';
+      video.onerror = () => {
+        video.src = PREVIEW_BASE_URL + base + '.mov';
+        video.onerror = () => { video.src = PREVIEW_BASE_URL + base + '.mp4'; };
+      };
+    };
+  });
+}
+randomizeBtn.addEventListener('click', () => randomModal.style.display = 'flex');
+let savedFavorites = []; let savedTarget = 0;
+submitFavorites.addEventListener('click', () => {
+  const selects = favoritesContainer.querySelectorAll('select');
+  const favorites = Array.from(selects).map(s => s.value).filter(v => v);
+  const target = parseInt(totalGensTarget.value) || 0;
+  if (favorites.length === 0 || target < 1) { alert('Please select at least one favorite and enter a target total gens.'); return; }
+  savedFavorites = favorites; savedTarget = target;
+  fillFormRandomly(favorites, target);
+  randomModal.style.display = 'none';
+  tryAgainBtn.style.display = 'inline-block';
+});
+tryAgainBtn.addEventListener('click', () => {
+  if (savedFavorites.length > 0 && savedTarget > 0) fillFormRandomly(savedFavorites, savedTarget);
+});
+function fillFormRandomly(favs, target) {
+  if (favs.length === 0 || target <= 0) return;
+  const shuffled = [...favs].sort(() => Math.random() - 0.5);
+  const items = document.querySelectorAll('.item');
+  let remaining = target;
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i];
+    const serviceSelect = item.querySelector('select[name^="service_"]');
+    const optionSelect = item.querySelector('select[name^="option_"]');
+    const qtyInput = item.querySelector('input[name^="quantity_"]');
+    const secBtns = item.querySelectorAll('.seconds-btn');
+    if (remaining <= 0) { serviceSelect.value = ''; serviceSelect.dispatchEvent(new Event('change')); continue; }
+    const effect = shuffled[i % shuffled.length];
+    const cat = effectToCat[effect];
+    serviceSelect.value = cat; serviceSelect.dispatchEvent(new Event('change'));
+    optionSelect.value = effect; optionSelect.dispatchEvent(new Event('change'));
+    item.querySelector('input[name^="model_"]').value = '';
+    const rand = Math.random();
+    let secs = rand < 0.7 ? 5 : (rand < 0.9 ? 10 : 15);
+    const secBtn = Array.from(secBtns).find(b => parseInt(b.dataset.value) === secs);
+    if (secBtn) secBtn.click();
+    let qty = Math.floor(Math.random() * 20) + 1;
+    let gensThis = qty * (secs / 5);
+    if (gensThis > remaining) {
+      qty = Math.max(1, Math.floor(remaining / (secs / 5)));
+      gensThis = qty * (secs / 5);
+    }
+    qtyInput.value = qty;
+    remaining -= gensThis;
+  }
+  calculateTotalGens();
+}
+</script>
+</body>
+</html>
